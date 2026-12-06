@@ -44,7 +44,7 @@
                             <img src="assets/img/gallery/cat2.png" alt="">
                             <div class="topic-content-box">
                                 <div class="topic-content">
-                                    <h3>Group traning</h3>
+                                    <h3>why trainingksnrgkwkgergjnrthbiktroihb</h3>
                                     <p>You’ll look at graphs and charts in Task One, how to approach the task and <br> the language needed for a successful answer.</p>
                                     <!-- <a href="courses.html" class="btn">View Courses</a> -->
                                 </div>
