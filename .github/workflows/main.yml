@@ -19,7 +19,7 @@ jobs:
 
           script: |
             cd /var/www/html
-            git pull origin main
+            git clone 
 
             sudo chown -R ubuntu:ubuntu /var/www/html
             sudo chmod -R 755 /var/www/html
