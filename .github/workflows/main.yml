@@ -19,7 +19,7 @@ jobs:
 
           script: |
             cd /var/www/html
-            git clone 
+            git clone https://github.com/Amitchitkara999/6weektraining.git
 
             sudo chown -R ubuntu:ubuntu /var/www/html
             sudo chmod -R 755 /var/www/html
