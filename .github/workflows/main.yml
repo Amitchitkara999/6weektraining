@@ -1,47 +1,25 @@
-
-name: Deploy LAMP Project to AWS EC2
+name: Deploy LAMP Project
 
 on:
   push:
     branches:
       - main
 
-  workflow_dispatch:
-
 jobs:
   deploy:
-    name: Deploy to EC2
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy application
+      - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.2.2
-
         with:
           host: ${{ secrets.IP }}
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.KEY }}
-          script_stop: true
 
           script: |
-            echo "Starting deployment..."
-
             cd /var/www/html
-
-            echo "Pulling latest code..."
-            git fetch origin main
-            git reset --hard origin/main
-
-            echo "Setting permissions..."
-            sudo chown -R ubuntu:www-data /var/www/html
-
-            sudo find /var/www/html -type d -exec chmod 755 {} \;
-            sudo find /var/www/html -type f -exec chmod 644 {} \;
-
-            echo "Checking Apache configuration..."
-            sudo apache2ctl configtest
-
-            echo "Reloading Apache..."
-            sudo systemctl reload apache2
-
-            echo "Deployment completed successfully!"
+            git pull origin main
+            sudo chown -R ubuntu:ubuntu /var/www/html
+            sudo chmod -R 755 /var/www/html
+            sudo systemctl restart apache2
